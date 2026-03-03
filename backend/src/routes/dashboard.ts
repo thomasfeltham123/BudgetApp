@@ -1,5 +1,6 @@
 import express, { Request, Response } from 'express';
 import { getDashboardData } from '../models/dashboard';
+import db from '../db';
 
 const router = express.Router();
 

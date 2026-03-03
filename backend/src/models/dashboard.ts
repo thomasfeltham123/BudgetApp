@@ -1,18 +1,20 @@
 import db from '../db';
 
 export const getDashboardData = (yearMonth: string) => {
-  const stmt = db.prepare(
+  const expensesStmt = db.prepare(
     `SELECT * FROM expenses WHERE strftime('%Y-%m', date) = ?`
   );
-  const expenses = stmt.all(yearMonth);
+  const incomeStmt = db.prepare(
+    `SELECT * FROM income WHERE strftime('%Y-%m', date) = ?`
+  );
+  const expenses = expensesStmt.all(yearMonth);
+  const incomeData = incomeStmt.all(yearMonth);
   const totalExpenses = expenses.reduce((sum: number, e: any) => sum + e.amount, 0);
-
-  // TODO: Fetch actual income from income table when available
-  const income = 5000;
-  const savings = income - totalExpenses;
+  const totalIncome = incomeData.reduce((sum: number, i: any) => sum + i.amount, 0) || 5000;
+  const savings = totalIncome - totalExpenses;
 
   return {
-    income,
+    income: totalIncome,
     totalExpenses,
     savings,
     expenseCount: expenses.length,

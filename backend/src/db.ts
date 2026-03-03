@@ -37,4 +37,15 @@ if (countResult.c === 0) {
   // …more rows…
 }
 
+const incomeCountResult = db.prepare('SELECT COUNT(*) AS c FROM income').get() as { c: number };
+if (incomeCountResult.c === 0) {
+  const stmt = db.prepare(
+    'INSERT INTO income (amount, category, date, description) VALUES (?, ?, ?, ?)'
+  );
+  stmt.run(1250.00, 'salary', '2026-03-01', 'monthly salary');
+  stmt.run(45.00, 'freelance', '2026-03-02', 'project payment');
+  stmt.run(99.99, 'investment', '2026-03-03', 'stock dividends');
+  // …more rows…
+}
+
 export default db;
