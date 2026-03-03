@@ -3,8 +3,10 @@ import { Expense } from '../types/Expense';
 
 interface MonthData {
   income: number;
+  totalExpenses: number;
+  savings: number;
+  expenseCount: number;
   expenses: Expense[];
-  // add whatever other fields you track
 }
 
 const Dashboard: React.FC = () => {
@@ -13,13 +15,15 @@ const Dashboard: React.FC = () => {
 
   // fetch current‑month data when the component mounts
   useEffect(() => {
-    fetch('/api/currentMonth')                // adjust endpoint as your backend exposes it
+    fetch('http://localhost:4000/api/dashboard/current')
       .then(res => res.json())
       .then((d: MonthData) => {
+        console.log('Dashboard data loaded:', d);
         setData(d);
         setLoading(false);
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error('Failed to load dashboard data:', err);
         setLoading(false);
       });
   }, []);
